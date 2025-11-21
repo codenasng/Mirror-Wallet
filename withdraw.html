@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit / Withdraw</title>
+    <style>
+        :root {
+            --dark-bg: #1A1A2E;
+            --card-bg: #272740;
+            --text-light: #f0f0f0;
+            --text-purple: #9d50f0;
+            --button-deposit: #38C654;
+            --button-withdraw: #F0A70A;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 70px;
+        }
+
+        .header {
+            background-color: var(--card-bg);
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: 600;
+            border-bottom: 1px solid #333;
+        }
+        
+        .tab-menu {
+            display: flex;
+            background-color: var(--card-bg);
+            margin: 10px 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tab-button {
+            flex-grow: 1;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #aaa;
+            cursor: default; /* Non-clickable */
+        }
+
+        .tab-button.active-deposit {
+            background-color: #4C3D77;
+            color: var(--text-light);
+        }
+
+        .tab-button.active-withdraw {
+            background-color: #4C3D77;
+            color: var(--text-light);
+        }
+
+        .content-section {
+            padding: 20px 15px;
+        }
+
+        .content-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .content-card h3 {
+            margin-top: 0;
+            color: var(--text-purple);
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #383857;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: var(--text-light);
+            box-sizing: border-box;
+        }
+        
+        .action-button {
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: default; /* Non-clickable */
+        }
+        
+        .deposit-button {
+            background-color: var(--button-deposit);
+        }
+
+        .withdraw-button {
+            background-color: var(--button-withdraw);
+        }
+        
+        /* Bottom Nav Styling (Reused) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            background-color: #2D2544;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid #443c66;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #aaa;
+            font-size: 0.7em;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .nav-item.active {
+            color: var(--text-purple);
+        }
+        
+        /* Icon placeholders using text/emoji */
+        .icon-home:before { content: '🏡'; }
+        .icon-trade:before { content: '📈'; }
+        .icon-transfer:before { content: '➡️'; }
+        .icon-account:before { content: '👤'; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        Financial Operations
+    </div>
+
+    <div class="tab-menu">
+        <div class="tab-button active-deposit">Deposit</div>
+        <div class="tab-button">Withdraw</div>
+    </div>
+
+    <div class="content-section">
+        
+        <div class="content-card" id="deposit-form">
+            <h3>Deposit Funds</h3>
+            
+            <div class="input-group">
+                <label for="deposit-coin">Select Coin</label>
+                <select id="deposit-coin">
+                    <option>USDT</option>
+                    <option>BTC</option>
+                    <option>ETH</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="deposit-network">Select Network</label>
+                <select id="deposit-network">
+                    <option>TRC20</option>
+                    <option>ERC20</option>
+                </select>
+            </div>
+            
+            <button class="action-button deposit-button">Generate Deposit Address</button>
+        </div>
+        
+        <div class="content-card" id="withdraw-form" style="margin-top: 20px;">
+            <h3>Withdraw Funds</h3>
+            
+            <div class="input-group">
+                <label for="withdraw-coin">Select Coin</label>
+                <select id="withdraw-coin">
+                    <option>USDT</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="withdraw-address">Withdrawal Address</label>
+                <input type="text" id="withdraw-address" placeholder="Paste wallet address">
+            </div>
+            
+            <div class="input-group">
+                <label for="withdraw-amount">Amount (Max: 50,000 USDT)</label>
+                <input type="number" id="withdraw-amount" placeholder="Enter amount">
+            </div>
+
+            <button class="action-button withdraw-button">Submit Withdrawal</button>
+        </div>
+    </div>
+    <div>
+      <div class="bottom-nav">
+    <!-- Use class="nav-item active" to highlight the current page -->
+    <a href="index.html">
+        <div class="icon-home"></div>
+        Home
+    </a>
+    <a href="trade.html">
+        <div class="icon-trade"></div>
+        Trade
+    </a>
+    <a href="transfer.html">
+        <div class="icon-transfer"></div>
+        Transfer
+    </a>
+    <a href="my_account.html">
+        <div class="icon-account"></div>
+        My Account
+    </a>
+</div>
+
+</body>
+</html>

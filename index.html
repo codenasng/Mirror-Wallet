@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Dashboard</title>
+    <style>
+  
+             /* --- Theme Variables (Required for the colors used below) --- */
+        :root {
+            --dark-bg: #1A1A2E;
+            --text-light: #f0f0f0;
+            --text-purple: purple;
+        }
+
+        /* --- Body Adjustment (Crucial for fixed navigation to work correctly) --- */
+        body {
+            background-color: var(--dark-bg);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            /* IMPORTANT: Ensures page content doesn't get hidden behind the fixed nav */
+            padding-bottom: 70px;
+        }
+
+        /* --- Bottom Navigation Container --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            background-color: #2D2544;
+            /* Darker purple base color */
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid #443c66;
+            z-index: 1000;
+            /* Ensures it stays on top of content */
+        }
+
+        /* --- Individual Nav Items (Links) --- */
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #aaa;
+            /* Default inactive color */
+            font-size: 0.7em;
+            transition: color 0.2s ease;
+        }
+
+        /* --- Active/Selected Nav Item Style --- */
+        .nav-item.active {
+            color: var(--text-purple);
+            /* Active color from the image */
+        }
+
+        /* --- Icon Placeholders (Using simple emoji/text) --- */
+        .icon-home:before {
+            content: '🏡';
+            font-size: 1.5em;
+            margin-bottom: 3px;
+        }
+
+        .icon-trade:before {
+            content: '📈';
+            font-size: 1.5em;
+            margin-bottom: 3px;
+        }
+
+        .icon-transfer:before {
+            content: '➡️';
+            font-size: 1.5em;
+            margin-bottom: 3px;
+        }
+
+        .icon-account:before {
+            content: '👤';
+            font-size: 1.5em;
+            margin-bottom: 3px;
+        }
+        :root {
+            --dark-bg: #1A1A2E;
+            --card-bg: #272740;
+            --text-light: #f0f0f0;
+            --text-green: #38C654;
+            --text-purple: white;
+            --text-blue:    green;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 70px;
+            /* Space for the bottom nav */
+        }
+
+        .header-top {
+            background: linear-gradient(135deg, #3A3554, #1A1A2E);
+            padding: 20px 15px 15px;
+            text-align: center;
+        }
+
+        .balance {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+
+        .balance-label {
+            font-size: 0.8em;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .top-features {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+            background-color: var(--card-bg);
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.9em;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .feature-icon {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            /* Placeholder for icons */
+        }
+
+        .market-summary {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            margin: 15px 10px;
+            gap: 10px;
+        }
+
+        .market-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            width: 30%;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            flex-grow: 1;
+        }
+
+        .market-pair {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        .market-price {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .market-change {
+            font-size: 0.8em;
+            font-weight: 600;
+            color: var(--text-green);
+        }
+
+        .usdt-market {
+            padding: 0 15px;
+        }
+
+        .usdt-market h3 {
+            font-size: 1.2em;
+            margin: 20px 0 15px;
+            color: var(--text-purple);
+        }
+
+        .market-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #272740;
+        }
+
+        .market-row:last-child {
+            border-bottom: none;
+        }
+
+        .currency-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #f7931a;
+            /* BTC Orange */
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-right: 10px;
+            color: white;
+        }
+
+        .eth-icon {
+            background-color: #627EEA;
+            /* ETH Blue */
+        }
+
+        .market-price-col,
+        .market-change-col {
+            text-align: right;
+            font-size: 0.95em;
+        }
+
+        .market-change-col {
+            width: 70px;
+            /* Consistent width for change column */
+        }
+
+      
+
+        /* Match the specific requested image layout */
+        .specific-feature-row {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background-color: transparent;
+            /* Top section of the original image */
+            margin-top: 10px;
+        }
+
+        .specific-feature-row .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 10px;
+            border-radius: 8px;
+            width: 22%;
+        }
+
+        .specific-feature-row .feature-icon {
+            font-size: 2.2em;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .specific-feature-row .icon-deposit:before {
+            content: '﹨';
+            font-family: 'Times New Roman', serif;
+            border: 1px solid;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .specific-feature-row .icon-withdraw:before {
+            content: 'T';
+            font-family: 'Times New Roman', serif;
+            border: 1px solid;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .specific-feature-row .icon-transfer:before {
+            content: '🖹';
+            font-family: 'Times New Roman', serif;
+            border: 1px solid;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .specific-feature-row .icon-upgrade:before {
+            content: '⬆️';
+        }
+
+        .market-summary {
+            background-color: transparent;
+            box-shadow: none;
+            flex-wrap: wrap;
+        }
+
+        .market-card {
+            background-color: var(--card-bg);
+            margin-bottom: 10px;
+            padding: 20px 10px;
+            width: 30%;
+        }
+
+        .market-list-header {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.8em;
+            padding: 0 15px;
+            margin-bottom: 5px;
+        }
+
+        .market-list-header div:nth-child(2) {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div
+        style="height: 150px; background: url('placeholder-image.jpg') center/cover no-repeat; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;">
+        <div style="text-align: center;">
+            <div class="balance">$10,894,934</div>
+            <div class="balance-label" style="font-size: 0.9em;">Total Asset Value (USD)</div>
+        </div>
+    </div>
+
+    <div class="specific-feature-row">
+        <div class="feature-item">
+            <div class="feature-icon icon-deposit"></div>
+            Deposit
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon icon-withdraw"></div>
+            Withdraw
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon icon-transfer"></div>
+            Internal Transfer
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon icon-upgrade"></div>
+            Membership Upgrade
+        </div>
+    </div>
+
+    <div class="market-summary">
+        <div class="market-card">
+            <div class="market-pair">BTC/USDT</div>
+            <div class="market-price">107510.83</div>
+            <div class="market-change">+0.12%</div>
+        </div>
+        <div class="market-card">
+            <div class="market-pair">ETH/USDT</div>
+            <div class="market-price">3913.86</div>
+            <div class="market-change">+0.04%</div>
+        </div>
+        <div class="market-card">
+            <div class="market-pair">DOGE/USDT</div>
+            <div class="market-price">0.190015</div>
+            <div class="market-change">+0.16%</div>
+        </div>
+    </div>
+
+    <div class="usdt-market">
+        <h3>USDT Market</h3>
+        <div class="market-list-header">
+            <div>Currency</div>
+            <div>Latest Price</div>
+            <div>24h Change</div>
+        </div>
+
+        <div class="market-row">
+            <div class="currency-info">
+                <div class="currency-icon">B</div>
+                BTC/USDT
+            </div>
+            <div class="market-price-col">107510.83</div>
+            <div class="market-change-col market-change">+0.12%</div>
+        </div>
+
+        <div class="market-row">
+            <div class="currency-info">
+                <div class="currency-icon eth-icon">E</div>
+                ETH/USDT
+            </div>
+            <div class="market-price-col">3913.86</div>
+            <div class="market-change-col market-change">+0.04%</div>
+        </div>
+    <div>
+      <div class="bottom-nav">
+    <!-- Use class="nav-item active" to highlight the current page -->
+    <a href="index.html">
+        <div class="icon-home"></div>
+        Home
+    
+    </a>
+    <a href="trade.html">
+        <div class="icon-trade"></div>
+        Trade
+    </a>
+    <a href="transfer.html">
+        <div class="icon-transfer"></div>
+        Transfer
+    </a>
+    <a href="my_account.html">
+        <div class="icon-account"></div>
+        My Account
+    </a>
+</div>
+</body>
+
+</html>
